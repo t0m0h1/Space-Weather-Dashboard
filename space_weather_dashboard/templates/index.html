@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Weather Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Space Weather Dashboard</h1>
+    <p class="sub">Latest solar flares & geomagnetic activity (last <span id="lookbackHours">48</span>h)</p>
+  </header>
+
+  <section id="alert" class="card">
+    <div class="badge" id="severity">Loading…</div>
+    <ul id="reasons"></ul>
+    <div class="actions">
+      <a class="btn" href="/export.csv">Download CSV</a>
+      <button class="btn outline" id="refreshBtn">Refresh</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Events</h2>
+    <div class="table-wrap">
+      <table id="eventsTable">
+        <thead>
+          <tr>
+            <th>Time (UTC)</th>
+            <th>Source</th>
+            <th>Type</th>
+            <th>Level</th>
+            <th>Kp</th>
+            <th>Summary</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Data from NASA DONKI & NOAA SWPC. This tool applies simple rules for educational/operational awareness; always verify with official notices (NOTAMs, grid ops advisories).</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
